@@ -1,0 +1,99 @@
+const { Sequelize, DataTypes } = require('sequelize');
+const bcrypt = require('bcrypt');
+const SALT_ROUNDS = 10;
+
+const sequelize = new Sequelize({
+    dialect: 'sqlite',
+    storage: '../database.db'
+})
+
+const Login = sequelize.define(
+    'Logins',{
+    loginId: {
+      type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    username: {
+        type: DataTypes.STRING(14),
+        allowNull: false
+    },
+    password: {
+        type: DataTypes.STRING(60),
+        allowNull: false
+    },
+    userId: {
+        type: DataTypes.INTEGER,
+        foreignKey: true
+    }
+}, {timestamps: false});
+const User = sequelize.define('Users', {
+    userId: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    displayName: {
+        type: DataTypes.STRING(30),
+        allowNull: false
+    },
+    bio: {
+        type: DataTypes.STRING(150)
+    }
+
+}, {timestamps: false});
+
+User.hasOne(Login, { foreignKey: 'userId' });
+
+async function hashPassword(plaintextPassword) {
+    try {
+        const hash = await bcrypt.hash(plaintextPassword, SALT_ROUNDS);
+        return hash;
+    } catch(err) {
+        console.log(err);
+        throw err;
+    }
+}
+async function verifyPassword(plaintextPassword, hash) {
+    try {
+        return await bcrypt.compare(plaintextPassword, hash);
+    } catch(err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+
+async function makeNewUser(username, password, displayName) {
+    const hashedPassword = await hashPassword(password);
+    const newUser = await User.create({
+        displayName: displayName
+    }).then((newUser) => {
+        Login.create({
+            username: username,
+            password: hashedPassword,
+            userId: newUser.userId
+        });
+    });
+}
+async function signIn(username, password) {
+    const user = await Login.findAll({
+        where: {
+            username: username
+        }
+    })
+
+    return await verifyPassword(password, user[0].password);
+}
+
+async function main() {
+    // makeNewUser('SabrzZ', 'password123', 'Mason Doti');
+    console.log("Signing in with right credentials:");
+    console.log(await signIn('SabrzZ', 'password123'));
+    console.log("Signing in with wrong credentials");
+    console.log(await signIn('SabrzZ', 'wrongpassword'));
+
+}
+
+main();
+
