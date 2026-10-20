@@ -1,2 +1,34 @@
-<h1>Profile</h1>
-<p>Welcome ,   </p>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{title}}</title>
+</head>
+
+<body>
+<header>
+    <nav>
+        {{#each buttons}}
+            <a href="{{link}}">
+                <button>{{text}}</button>
+            </a>
+            <a href="{{link}}">
+                <button>{{text}}</button>
+            </a>
+            <a href="{{link}}">
+                <button>{{text}}</button>
+            </a>
+        {{/each}}
+
+    </nav>
+</header>
+<main>
+    {{#bio}}
+
+    {{/bio}}
+
+</main>
+
+
+</body>
+</html>
+

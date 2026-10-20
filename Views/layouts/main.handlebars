@@ -1,0 +1,29 @@
+//default layout
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{title}}</title>
+</head>
+
+<body>
+<header>
+    <nav>
+        {{#each buttons}}
+            <a href="{{link}}">
+                <button>{{text}}</button>
+            </a>
+            <a href="{{link}}">
+                <button>{{text}}</button>
+            </a>
+            <a href="{{link}}">
+                <button>{{text}}</button>
+            </a>
+        {{/each}}
+    </nav>
+</header>
+{{{body}}}
+
+
+</body>
+</html>

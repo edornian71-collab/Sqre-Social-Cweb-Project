@@ -8,6 +8,8 @@ const cookieParser = require('cookie-parser')
 
 app.engine('handlebars', exphbs.engine())
 app.set('view engine', 'handlebars');
+app.set('Views', path.join(__dirname, 'Views'));
+
 
 app.get('/', (req, res) => {
   //renders the handlebar login
@@ -19,8 +21,56 @@ app.get('/', (req, res) => {
     });
 });
 
+app.get('/', (req, res) => {
+    //renders the handlebar login
+    res.render('main', {
+        title: "Square Social",
+        //buttons for navigation
+        buttons : [
+            {
+                text: "Home",
+                link: "/Views/layouts/home",
+            },
+            {
+                text: "Profile",
+                link: "/Views/Profile"
+            },
+            {
+                text: "Create Post",
+                link: "/Views/CreatePost"
+            }
+        ]
 
 
+    });
+});
+
+
+app.get('/', (req, res) => {
+    //renders the handlebar login
+    res.render('Profile', {
+        title: "Your Profile",
+        //buttons for navigation
+        buttons : [
+            {
+                text: "Home",
+                link: "/Views/layouts/home",
+            },
+            {
+                text: "Profile",
+                link: "/Views/Profile"
+            },
+            {
+                text: "Create Post",
+                link: "/Views/CreatePost"
+            }
+        ],
+        bio : " ",
+
+
+
+    });
+});
 
 
 //connection to the sql database
@@ -30,3 +80,8 @@ const sequelize = new({
 
     storage: 'example'
 });
+
+
+app.listen(3000, () => {
+    console.log("Server is running on port 3000");
+})
