@@ -1,7 +1,7 @@
 <h1>{{title}}</h1>
 
 <nav>
-    <a href="/home">Home</a> |
+    <a href="/home">Home</a>
     <a href="/profile">Profile</a>
     <a href="/CreatePost">Create Post</a>
 </nav>
@@ -22,17 +22,10 @@
 
 <h1>My Posts</h1>
 
-{{#if posts}}
-
-    {{#each posts}}
-        <p>{{postText}}</p>
-    {{/each}}
-
-{{else}}
-
-    <p>No posts yet.</p>
-
-{{/if}}
-
+{{#each posts}}
+    <p>{{postText}}</p>
+{{/each}}
 
 <button>Edit Profile</button>
+
+
