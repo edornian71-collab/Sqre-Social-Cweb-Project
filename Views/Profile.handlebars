@@ -5,14 +5,33 @@
     <a href="/profile">Profile</a>
 </nav>
 
-<hr>
 
 <h2>User Profile</h2>
 
 <p><strong>Username:</strong>{{displayName}}</p>
 
+
+<hr>
+
 <p><strong>Bio:</strong></p>
 
 <p>{{bio}}</p>
+
+<hr>
+
+<h1>My Posts</h1>
+
+{{#if posts}}
+
+    {{#each posts}}
+        <p>{{postText}}</p>
+    {{/each}}
+
+{{else}}
+
+    <p>No posts yet.</p>
+
+{{/if}}
+
 
 <button>Edit Profile</button>
