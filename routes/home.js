@@ -1,9 +1,14 @@
 const express = require('express');
+const db = require("./database");
 const router = express.Router();
 
-router.get('/home', (req, res) => {
+router.get('/homefeed', async (req, res) => {
+
+    const posts = await db.getAllPosts();
+
     res.render('home', {
-        title: 'Square Social'
+        title: 'Square Social',
+        posts
     });
 });
 

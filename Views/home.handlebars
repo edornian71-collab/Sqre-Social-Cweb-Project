@@ -5,18 +5,22 @@
     <a href="/profile">Profile</a> |
 </nav>
 
-<hr>
+
 
 <h2>Recent Posts</h2>
 
-<div>
-    <h3>My First Post</h3>
-    <p>Welcome to Square Social!</p>
+{{#each posts}}
+    <small>{{User.displayName}}</small>
+    <hr>
+    <p>{{postText}}</p>
 
-    <a href="/comments">
+    <a href="/comments/{{postId}}">
         <button>View Comments</button>
     </a>
-</div>
+
+{{/each}}
+
+
 
 
 
