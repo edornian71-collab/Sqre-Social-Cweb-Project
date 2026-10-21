@@ -1,34 +1,18 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{{title}}</title>
-</head>
+<h1>{{title}}</h1>
 
-<body>
-<header>
-    <nav>
-        {{#each buttons}}
-            <a href="{{link}}">
-                <button>{{text}}</button>
-            </a>
-            <a href="{{link}}">
-                <button>{{text}}</button>
-            </a>
-            <a href="{{link}}">
-                <button>{{text}}</button>
-            </a>
-        {{/each}}
+<nav>
+    <a href="/home">Home</a> |
+    <a href="/profile">Profile</a>
+</nav>
 
-    </nav>
-</header>
-<main>
-    {{#bio}}
+<hr>
 
-    {{/bio}}
+<h2>User Profile</h2>
 
-</main>
+<p><strong>Username:</strong> Ethan</p>
 
+<p><strong>Bio:</strong></p>
 
-</body>
-</html>
+<p>{{bio}}</p>
 
+<button>Edit Profile</button>
