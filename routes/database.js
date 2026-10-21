@@ -4,7 +4,7 @@ const SALT_ROUNDS = 10;
 
 const sequelize = new Sequelize({
     dialect: 'sqlite',
-    storage: '../database.db'
+    storage: 'database.db'
 })
 
 const Login = sequelize.define(
@@ -65,16 +65,21 @@ async function verifyPassword(plaintextPassword, hash) {
 
 
 async function makeNewUser(username, password, displayName) {
-    const hashedPassword = await hashPassword(password);
-    const newUser = await User.create({
-        displayName: displayName
-    }).then((newUser) => {
-        Login.create({
-            username: username,
-            password: hashedPassword,
-            userId: newUser.userId
+    try {
+        const result = await sequelize.transaction(async t => {
+            const hashedPassword = await hashPassword(password);
+            const newUser = await User.create({
+                displayName: displayName
+            }, { transaction: t });
+            await Login.create({
+                username: username,
+                password: password,
+                userId: newUser.userId
+            }, { transaction: t });
         });
-    });
+    } catch (err) {
+        throw err;
+    }
 }
 async function signIn(username, password) {
     const user = await Login.findAll({
@@ -95,5 +100,5 @@ async function main() {
 
 }
 
-main();
+module.exports = { signIn, makeNewUser };
 
