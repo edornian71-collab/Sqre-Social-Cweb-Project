@@ -21,66 +21,14 @@ app.use(express.json());
 app.use(express.urlencoded({extended: true}));
 
 
-app.get('/', (req, res) => {
-  //renders the handlebar login
-    res.render('login', {
-        title: "Login",
-        username: "username",
-        password: "password",
+app.use('/', require('./routes/register.js'));
+app.use('/', require('./routes/home.js'));
+app.use('/', require('./routes/post.js'));
+app.use('/', require('./routes/login.js'));
+app.use('/', require('./routes/comments.js'));
+app.use('/', require('./routes/profile'));
+app.use('/', require('./routes/database.js'));
 
-    });
-});
-
-app.get('/', (req, res) => {
-    //renders the handlebar login
-    res.render('main', {
-        title: "Square Social",
-        //buttons for navigation
-        buttons : [
-            {
-                text: "Home",
-                link: "/Views/layouts/home",
-            },
-            {
-                text: "Profile",
-                link: "/Views/Profile"
-            },
-            {
-                text: "Create Post",
-                link: "/Views/CreatePost"
-            }
-        ]
-
-
-    });
-});
-
-
-app.get('/', (req, res) => {
-    //renders the handlebar login
-    res.render('Profile', {
-        title: "Your Profile",
-        //buttons for navigation
-        buttons : [
-            {
-                text: "Home",
-                link: "/Views/layouts/home",
-            },
-            {
-                text: "Profile",
-                link: "/Views/Profile"
-            },
-            {
-                text: "Create Post",
-                link: "/Views/CreatePost"
-            }
-        ],
-        bio : " ",
-
-
-
-    });
-});
 
 app.post('/api/signup', (req, res) => {
     const displayName = req.body.displayName;
