@@ -27,6 +27,7 @@ const Login = sequelize.define(
         foreignKey: true
     }
 }, {timestamps: false});
+
 const User = sequelize.define('Users', {
     userId: {
         type: DataTypes.INTEGER,
@@ -43,7 +44,26 @@ const User = sequelize.define('Users', {
 
 }, {timestamps: false});
 
+const Post = sequelize.define('Posts', {
+    postId: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    postText: {
+        type: DataTypes.STRING,
+        allowNull: false
+    },
+    authorId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    }
+}, { timestamps: false });
+
+
 User.hasOne(Login, { foreignKey: 'userId' });
+User.hasOne(Post, { foreignKey: 'authorId' });
+Post.belongsTo(User, { foreignKey: 'authorId' });
 
 async function hashPassword(plaintextPassword) {
     try {
@@ -100,5 +120,24 @@ async function main() {
 
 }
 
-module.exports = { signIn, makeNewUser };
+async function getAllPosts() {
+    return await Post.findAll({
+        include: User
+    });
+}
+
+async function getPost(postId) {
+    return await Post.findByPk(postId, {
+        include: User
+    });
+}
+
+async function createPost(postText, authorId) {
+    return await Post.create({
+        postText,
+        authorId
+    });
+}
+
+module.exports = { signIn, makeNewUser, getAllPosts, getPost, createPost, };
 
