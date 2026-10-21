@@ -21,7 +21,7 @@ router.post('/create', async (req, res) => {
     );
 
     //goes to path of the homefeed.
-    res.redirect('/homefeed');
+    res.redirect('/home');
 });
 
 module.exports = router;

@@ -126,12 +126,6 @@ async function getAllPosts() {
     });
 }
 
-async function getPost(postId) {
-    return await Post.findByPk(postId, {
-        include: User
-    });
-}
-
 async function createPost(postText, authorId) {
     return await Post.create({
         postText,
@@ -147,5 +141,5 @@ async function getPostsByAuthor(authorId) {
     });
 }
 
-module.exports = { signIn, makeNewUser, getAllPosts, getPost, createPost, getPostsByAuthor };
+module.exports = { signIn, makeNewUser, getAllPosts, createPost, getPostsByAuthor };
 

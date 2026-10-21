@@ -2,7 +2,7 @@ const express = require('express');
 const db = require("./database");
 const router = express.Router();
 
-router.get('/homefeed', async (req, res) => {
+router.get('/home', async (req, res) => {
 
     const posts = await db.getAllPosts();
 

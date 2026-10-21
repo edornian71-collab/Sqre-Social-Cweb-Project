@@ -27,7 +27,6 @@ app.use('/', require('./routes/post.js'));
 app.use('/', require('./routes/login.js'));
 app.use('/', require('./routes/comments.js'));
 app.use('/', require('./routes/profile'));
-app.use('/', require('./routes/database.js'));
 
 
 app.post('/api/signup', (req, res) => {
@@ -49,5 +48,5 @@ app.post('/api/signup', (req, res) => {
 
 
 app.listen(3000, () => {
-    console.log("Server is running on port 3000");
-})
+    console.log('Server started on port 3000');
+});
