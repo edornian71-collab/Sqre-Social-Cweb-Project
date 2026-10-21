@@ -1,9 +1,13 @@
 const express = require('express');
 const router = express.Router();
 
-router.get('/post', (req, res) => {
+
+router.get('/post', async (req, res) => {
+    const post = await Posts.FindbyPk(postId,{raw : true});
+
     res.render('CreatePost' , {
-        title: 'Create Post',
+        postText: 'Post',
+
     });
 });
 
