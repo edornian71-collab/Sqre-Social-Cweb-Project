@@ -7,12 +7,13 @@ router.get('/profile', async (req, res) => {
 
     const userId =  1;
 
+    const user = await db.getUser(userId);
     const posts = await db.getPostsByAuthor(userId);
 
     res.render('Profile', {
         title: 'Profile',
-        displayName: 'Profile',
-        bio: 'Profile',
+        displayName: user.displayName,
+        bio: user.bio,
         posts: posts
     });
 });

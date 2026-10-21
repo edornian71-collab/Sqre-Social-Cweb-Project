@@ -141,5 +141,9 @@ async function getPostsByAuthor(authorId) {
     });
 }
 
-module.exports = { signIn, makeNewUser, getAllPosts, createPost, getPostsByAuthor };
+async function getUser(userId) {
+    return await User.findByPk(userId);
+}
+
+module.exports = { signIn, makeNewUser, getAllPosts, createPost, getPostsByAuthor, getUser };
 
