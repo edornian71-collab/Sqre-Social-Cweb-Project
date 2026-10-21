@@ -86,14 +86,14 @@ async function signIn(username, password) {
     return await verifyPassword(password, user[0].password);
 }
 
-async function main() {
-    // makeNewUser('SabrzZ', 'password123', 'Mason Doti');
-    console.log("Signing in with right credentials:");
-    console.log(await signIn('SabrzZ', 'password123'));
-    console.log("Signing in with wrong credentials");
-    console.log(await signIn('SabrzZ', 'wrongpassword'));
+// async function main() {
+//     // makeNewUser('SabrzZ', 'password123', 'Mason Doti');
+//     console.log("Signing in with right credentials:");
+//     console.log(await signIn('SabrzZ', 'password123'));
+//     console.log("Signing in with wrong credentials");
+//     console.log(await signIn('SabrzZ', 'wrongpassword'));
+//
+// }
 
-}
-
-main();
+module.exports = {signIn, makeNewUser}
 

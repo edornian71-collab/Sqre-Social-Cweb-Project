@@ -1,15 +1,19 @@
 const express = require('express');
 const exphbs = require('express-handlebars');
 const app = express();
-const helmet =require('helmet');
+const helmet = require('helmet');
 const path = require('path');
+const ExtractJwt = require('passport-jwt').ExtractJwt;
+const JwtStrategy = require('passport-jwt').Strategy;
+const SECRET_KEY = "44537439d1235c1856135770e27c7c9f";
 const cookieParser = require('cookie-parser')
+const {signIn, makeNewUser} = require('database.js')
 
 
 app.engine('handlebars', exphbs.engine())
 app.set('view engine', 'handlebars');
 app.set('Views', path.join(__dirname, 'Views'));
-
+app.use(express.json());
 
 app.get('/', (req, res) => {
   //renders the handlebar login
@@ -71,6 +75,9 @@ app.get('/', (req, res) => {
 
     });
 });
+app.post('/api/signup', (req, res) => {
+
+})
 
 
 //connection to the sql database
