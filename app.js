@@ -73,15 +73,6 @@ app.get('/', (req, res) => {
 });
 
 
-//connection to the sql database
-const sequelize = new({
-
-    dialect: 'sqlite',
-
-    storage: 'example'
-});
-
-
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
 })
