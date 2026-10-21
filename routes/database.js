@@ -139,5 +139,13 @@ async function createPost(postText, authorId) {
     });
 }
 
-module.exports = { signIn, makeNewUser, getAllPosts, getPost, createPost, };
+async function getPostsByAuthor(authorId) {
+    return await Post.findAll({
+        where: {
+            authorId: authorId
+        }
+    });
+}
+
+module.exports = { signIn, makeNewUser, getAllPosts, getPost, createPost, getPostsByAuthor };
 
