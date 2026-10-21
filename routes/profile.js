@@ -4,6 +4,7 @@ const router = express.Router();
 router.get('/profile', (req, res) => {
     res.render('Profile',{
         title: 'Profile',
+        displayName: 'Profile',
         bio: 'Profile'
     });
 });
