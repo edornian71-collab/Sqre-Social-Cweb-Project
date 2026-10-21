@@ -6,9 +6,13 @@ router.get('/home', async (req, res) => {
 
     const posts = await db.getAllPosts();
 
+    // Convert Sequelize objects into plain JavaScript objects
+
+    const plainPosts = posts.map(post => post.toJSON());
+
     res.render('home', {
         title: 'Square Social',
-        posts
+        posts : plainPosts
     });
 });
 

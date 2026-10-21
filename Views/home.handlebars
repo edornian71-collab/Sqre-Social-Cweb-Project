@@ -11,13 +11,15 @@
 <h2>Recent Posts</h2>
 
 {{#each posts}}
-    <small>{{User.displayName}}</small>
+    <br>
+    <big>User: {{User.displayName}}</big>
     <hr>
     <p>{{postText}}</p>
 
     <a href="/comments/{{postId}}">
         <button>View Comments</button>
     </a>
+    <br>
 
 {{/each}}
 
