@@ -1,5 +1,6 @@
 const { Sequelize, DataTypes } = require('sequelize');
 const bcrypt = require('bcrypt');
+const {hash} = require("bcrypt");
 const SALT_ROUNDS = 10;
 
 const sequelize = new Sequelize({
@@ -93,7 +94,7 @@ async function makeNewUser(username, password, displayName) {
             }, { transaction: t });
             await Login.create({
                 username: username,
-                password: password,
+                password: hashedPassword,
                 userId: newUser.userId
             }, { transaction: t });
         });
@@ -102,13 +103,34 @@ async function makeNewUser(username, password, displayName) {
     }
 }
 async function signIn(username, password) {
-    const user = await Login.findAll({
+    const user = await Login.findOne({
         where: {
             username: username
         }
-    })
+    });
 
-    return await verifyPassword(password, user[0].password);
+    return await verifyPassword(password, user.password);
+}
+
+async function getUserInfo(username) {
+    try {
+        const user = await Login.findOne({
+            where: {
+                username: username
+            },
+            includes: User
+        });
+        if (!user) {
+            return false;
+        }
+
+        return {
+            userId: user.userId,
+            username: user.username
+        };
+    } catch(err) {
+        console.log(err);
+    }
 }
 
 async function main() {
@@ -145,5 +167,5 @@ async function getUser(userId) {
     return await User.findByPk(userId);
 }
 
-module.exports = { signIn, makeNewUser, getAllPosts, createPost, getPostsByAuthor, getUser };
+module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser };
 

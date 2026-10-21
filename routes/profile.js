@@ -1,6 +1,8 @@
 const express = require('express');
 const db = require("./database");
 const router = express.Router();
+const { authenticateToken } = require('../jwt.js');
+const { passport } = require('../jwt.js');
 
 router.get('/profile', async (req, res) => {
 

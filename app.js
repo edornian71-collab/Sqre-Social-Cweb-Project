@@ -2,49 +2,44 @@ require('dotenv').config();
 const express = require('express');
 const exphbs = require('express-handlebars');
 const app = express();
-const helmet =require('helmet');
+const helmet = require('helmet');
 const path = require('path');
 const cookieParser = require('cookie-parser')
-const JWT_SECRET = process.env.JWT_SECRET;
-const passport = require('passport');
-const JwtStrategy = require('passport-jwt').Strategy;
-const ExtractJwt = require('passport-jwt').ExtractJwt;
+const { passport } = require('./jwt.js')
 
-const {signIn, makeNewUser} = require('./routes/database.js');
-const {UniqueConstraintError} = require("sequelize");
+
 
 app.engine('handlebars', exphbs.engine())
 app.set('view engine', 'handlebars');
-app.set('Views', path.join(__dirname, 'Views'));
+app.set('views', path.join(__dirname, 'views'));
 
+app.use(passport.initialize());
+app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({extended: true}));
+app.use(cookieParser());
+app.use(
+    helmet.contentSecurityPolicy({
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'"],
+        },
+    })
+);
 
+const registerRoutes = require('./routes/register');
+const loginRoutes = require('./routes/login');
+const profileRoutes = require('./routes/profile');
+const postRoutes = require('./routes/post');
+const commentRoutes = require('./routes/comments');
+const homeRoutes = require('./routes/home.js');
+app.use(registerRoutes);
+app.use(loginRoutes);
+app.use(profileRoutes);
+app.use(postRoutes);
+app.use(commentRoutes);
+app.use(homeRoutes);
 
-app.use('/', require('./routes/register.js'));
-app.use('/', require('./routes/home.js'));
-app.use('/', require('./routes/post.js'));
-app.use('/', require('./routes/login.js'));
-app.use('/', require('./routes/comments.js'));
-app.use('/', require('./routes/profile'));
-
-
-app.post('/api/signup', (req, res) => {
-    const displayName = req.body.displayName;
-    const username = req.body.username;
-    const password = req.body.password;
-
-    makeNewUser(username, password, displayName).then(r => {
-        res.sendStatus(200);
-    }).catch(e => {
-        if (e instanceof UniqueConstraintError) {
-            res.status(400).send("Username already exists, please try again.")
-        }
-    });
-
-
-
-});
 
 
 app.listen(3000, () => {
