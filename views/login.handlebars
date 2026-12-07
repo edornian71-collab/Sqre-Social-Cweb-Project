@@ -1,20 +1,37 @@
-<h1>{{title}}</h1>
+<body>
+<header class="topbar">
+    <a class="brand" href="login.html"><span class="brand-mark" aria-hidden="true">S</span> Square Social</a>
+    <p class="muted small">A simple space to share and connect.</p>
+</header>
 
-<form action="/api/login" method="POST">
-    <label>Username</label>
-    <input type="text" name="username">
+<main class="auth">
+    <section class="intro">
+        <div class="intro-logo" aria-hidden="true"></div>
+        <p class="intro-name">Square Social</p>
+        <p class="intro-tagline">A simple space to share and connect.</p>
+        <p class="intro-text">Share updates with your community and keep the conversation going through comments.</p>
+        <ol>
+            <li>Share a post</li>
+            <li>Join the conversation</li>
+            <li>Connect with your community</li>
+        </ol>
+    </section>
 
-    <br><br>
-
-    <label>Password</label>
-    <input type="password" name="password">
-
-    <br><br>
-
-    <button type="submit">Login</button>
-</form>
-
-<p>
-    <a href="/register">Create Account</a>
-</p>
-
+    <section class="card auth-card">
+        <h1>Welcome back</h1>
+        <p class="muted">Log in to your account.</p>
+        <form action="/api/login" method="POST">
+            <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" required>
+                <button class="text-button" type="button" onclick="const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.textContent = p.type === 'password' ? 'Show password' : 'Hide password';">Show password</button>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <a href="/register">Create Account</a>
+    </section>
+</main>
