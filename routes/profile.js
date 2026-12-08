@@ -10,8 +10,11 @@ router.get('/profile', requiredAuthenticateToken, async (req, res) => {
     const user = await db.getUser(userId);
     const posts = await db.getPostsByAuthor(userId);
 
-    // Convert Sequelize objects into plain JavaScript objects
-    const plainPosts = posts.map(post => post.dataValues);
+// Convert the user's posts to plain objects and add each one's comment count.
+    const plainPosts = await Promise.all(posts.map(async post => ({
+        ...post.dataValues,
+        commentCount: await db.countCommentsByPost(post.postId)
+    })));
 
     res.render('Profile', {
         title: 'Profile',

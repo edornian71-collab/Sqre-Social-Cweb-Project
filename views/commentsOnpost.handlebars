@@ -1,0 +1,36 @@
+<h1>{{title}}</h1>
+
+<a href="/home">Back to Home</a>
+
+<hr>
+
+<h2>Post</h2>
+<big>{{post.User.displayName}}</big>
+<p>{{post.postText}}</p>
+
+<hr>
+
+<h2>Comments ({{commentCount}})</h2>
+
+{{#each comments}}
+    <div>
+        <strong>{{User.displayName}}</strong>
+        <p>{{commentText}}</p>
+    </div>
+{{else}}
+    <p>No comments yet. Be the first!</p>
+{{/each}}
+
+<hr>
+
+{{#if loggedIn}}
+    <form action="/comments/{{post.postId}}" method="POST">
+        <label for="commentText">Add Comment</label>
+        <br>
+        <textarea id="commentText" name="commentText" rows="4" cols="50" maxlength="200" required></textarea>
+        <br><br>
+        <button type="submit">Post Comment</button>
+    </form>
+{{else}}
+    <p><a href="/login">Log in</a> to comment.</p>
+{{/if}}

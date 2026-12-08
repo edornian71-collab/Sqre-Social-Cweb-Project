@@ -61,6 +61,31 @@ const Post = sequelize.define('Posts', {
     }
 }, { timestamps: false });
 
+const Comment = sequelize.define('Comments', {
+    commentId: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    commentText: {
+        type: DataTypes.STRING(200),
+        allowNull: false
+    },
+    userId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    postId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    }
+}, { timestamps: false });
+
+Post.hasMany(Comment, { foreignKey: 'postId' });
+Comment.belongsTo(Post, { foreignKey: 'postId' });
+User.hasMany(Comment, { foreignKey: 'userId' });
+Comment.belongsTo(User, { foreignKey: 'userId' });
+
 
 User.hasOne(Login, { foreignKey: 'userId' });
 User.hasOne(Post, { foreignKey: 'authorId' });
@@ -163,9 +188,29 @@ async function getPostsByAuthor(authorId) {
 async function getUser(userId) {
     return await User.findByPk(userId);
 }
+
+async function getPost(postId) {
+    return await Post.findByPk(postId, { include: User });
+}
+
+async function getCommentsByPost(postId) {
+    return await Comment.findAll({
+        where: { postId },
+        include: User,
+        order: [['commentId', 'ASC']]
+    });
+}
+
+async function countCommentsByPost(postId) {
+    return await Comment.count({ where: { postId } });
+}
+
+async function createComment(commentText, postId, userId) {
+    return await Comment.create({ commentText, postId, userId });
+}
 async function getAllUsers() {
     return await User.findAll({})
 }
 
-module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser, getAllUsers };
-
+module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser,
+    getPost, getCommentsByPost, countCommentsByPost, createComment, getAllUsers };

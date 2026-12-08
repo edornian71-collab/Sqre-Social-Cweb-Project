@@ -6,7 +6,13 @@ const {optionalAuthenticateToken} = require("../jwt");
 
 router.get('/home', optionalAuthenticateToken, async (req, res) => {
     const posts = await db.getAllPosts();
-    const plainPosts = posts.map(post => post.toJSON());
+
+    // Convert each post to a plain object and add its comment count, waiting for all counts to finish.
+    const plainPosts = await Promise.all(posts.map(async post => ({
+        ...post.toJSON(),
+        commentCount: await db.countCommentsByPost(post.postId)
+    })));
+
     if (req.user) {
         const user = await db.getUser(req.user.id);
         const userName = user.get("displayName");
