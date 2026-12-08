@@ -46,6 +46,9 @@ h2 { font-size: 18px; }
   width: 36px; height: 36px; border-radius: 6px;
   background: var(--ink); color: #fff; font-size: 15px;
 }
+.Icon {
+  width: 36px; height: 36px;
+}
 .nav { display: flex; gap: 40px; font-size: 14px; }
 .nav a { color: var(--muted); }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
