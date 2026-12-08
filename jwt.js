@@ -3,7 +3,9 @@ const jwt = require('jsonwebtoken');
 const JWT_SECRET = process.env.JWT_SECRET;
 
 function authenticateToken(req, res, next) {
+    res.set('Cache-Control', 'no-store');
     const token = req.cookies.token;
+
 
     if (!token) {
         return res.redirect('/login');

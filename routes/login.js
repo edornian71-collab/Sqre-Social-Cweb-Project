@@ -30,7 +30,7 @@ router.post('/api/login', (req, res) => {
 });
 
 router.get('/logout', (req, res) => {
-    res.clearCookie('token');
+    res.clearCookie('token', { httpOnly: true, path: '/' });
     res.redirect('/login');
 });
 
