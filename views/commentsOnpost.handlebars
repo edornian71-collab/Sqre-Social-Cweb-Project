@@ -1,13 +1,13 @@
 <body>
 <header class="topbar">
-    <a class="brand" href="/home"><span class="brand-mark" aria-hidden="true"><img src="Images/SS.png" alt="" class="Icon">
+    <a class="brand" href="/home"><span class="brand-mark" aria-hidden="true"><img src="/Images/SS.png" alt="" class="Icon">
     </span> Square Social</a>
     <nav class="nav" aria-label="Main">
         <a href="/home">Home</a> |
         <a href="/profile">Profile</a> |
-        <a href="/create-post">Create Post</a>
+        <a href="/CreatePost">Create Post</a>
     </nav>
-    <a class="user" href="/profile"><span class="avatar" aria-hidden="true">ED</span> {{User.displayName}}</a>
+    <a class="user" href="/profile"><span class="avatar" aria-hidden="true">ED</span> {{currentUsername}}</a>
 </header>
 
 <main class="page">
@@ -19,27 +19,30 @@
     <article class="card post">
         <div class="byline">
             <span class="avatar" aria-hidden="true">MC</span>
-            <div><strong>{{User.displayName}}</strong></div>
+            <div><strong>{{post.User.displayName}}</strong></div>
         </div>
-        <p class="post-body">{{postText}}</p>
-        <a class="post-link" href="/comments">2 comments &rarr;</a>
+        <p class="post-body">{{post.postText}}</p>
+        <a class="post-link" href="#comments">Comments ({{commentCount}}) &rarr;</a>
     </article>
 
     <section class="card comments" id="comments">
-        <h2>Comments (2)</h2>
-        <article class="comment">
-            <span class="avatar" aria-hidden="true">LB</span>
-            <div class="comment-main">
-                <div class="comment-top"><strong>{{User.displayName}}</strong></div>
-                <p>{{postText}}</p>
-            </div>
-        </article>
+        <h2>Comments ({{commentCount}})</h2>
 
-        <form class="reply" action="/home">
+        {{#each comments}}
+            <article class="comment">
+                <span class="avatar" aria-hidden="true"></span>
+                <div class="comment-main">
+                    <div class="comment-top"><strong>{{User.displayName}}</strong></div>
+                    <p>{{commentText}}</p>
+                </div>
+            </article>
+        {{/each}}
+
+        <form class="reply" action="/comments/{{post.postId}}" method="POST">
             <label for="comment">Add a comment</label>
             <div class="reply-row">
                 <span class="avatar" aria-hidden="true">ED</span>
-                <input id="comment" type="text" placeholder="See you both tomorrow!" required>
+                <input id="comment" name="commentText" type="text" maxlength="200" placeholder="Write a comment..." required>
             </div>
             <div class="actions"><button class="btn" type="submit">Comment</button></div>
         </form>
