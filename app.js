@@ -34,12 +34,14 @@ const profileRoutes = require('./routes/profile');
 const postRoutes = require('./routes/post');
 const commentRoutes = require('./routes/comments');
 const homeRoutes = require('./routes/home.js');
+const userRoutes = require('./routes/users.js');
 app.use(registerRoutes);
 app.use(loginRoutes);
 app.use(profileRoutes);
 app.use(postRoutes);
 app.use(commentRoutes);
 app.use(homeRoutes);
+app.use(userRoutes);
 
 
 

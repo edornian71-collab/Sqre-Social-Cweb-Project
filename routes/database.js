@@ -159,13 +159,17 @@ async function getPostsByAuthor(authorId) {
     return await Post.findAll({
         where: {
             authorId: authorId
-        }
+        },
+        include: User
     });
 }
 
 async function getUser(userId) {
     return await User.findByPk(userId);
 }
+async function getAllUsers() {
+    return await User.findAll({})
+}
 
-module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser };
+module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser, getAllUsers };
 
