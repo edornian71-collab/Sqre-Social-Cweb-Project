@@ -156,9 +156,15 @@ label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
 .reply .actions { margin-top: 24px; }
 
 /* Profile */
-.profile-card { display: flex; align-items: center; gap: 24px; padding: 24px; }
+.profile-card { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px; }
 .profile-card .btn { margin-left: auto; margin-right: 56px; }
 .profile-name { font-size: 24px; }
+.profile-bio {
+ flex-basis: 100%;
+  padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: 15px; overflow-wrap: anywhere;
+}
+.profile-bio h3 { margin-bottom: 4px; font-size: 14px; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 900px) {
