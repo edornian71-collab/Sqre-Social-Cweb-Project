@@ -10,6 +10,7 @@ router.post('/api/signup', (req, res) => {
     const displayName = req.body.displayName;
     const username = req.body.username;
     const password = req.body.password;
+    console.log(username, password);
 
     makeNewUser(username, password, displayName).then(r => {
         res.sendStatus(200);

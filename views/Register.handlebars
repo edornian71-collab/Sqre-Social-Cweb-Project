@@ -23,17 +23,17 @@
         <form action="/api/signup" method="POST">
             <div class="field">
                 <label for="username">Username *</label>
-                <input id="username" type="text" placeholder="Username" autocomplete="username" required>
+                <input id="username" name="username" type="text" placeholder="Username" autocomplete="username" required>
                 <p class="small">This is how you&rsquo;ll appear on posts and comments.</p>
             </div>
             <div class="field">
-                <label for="email">Email address *</label>
-                <input id="email" type="email" placeholder="Email@example.com" autocomplete="email" required>
-                <p class="small">Used to log in. Not shown on your profile.</p>
+                <label for="displayName">Display Name *</label>
+                <input id="displayName" name="displayName" type="text" required>
+                <p class="small">A nice name for your profile.</p>
             </div>
             <div class="field">
                 <label for="password">Password *</label>
-                <input id="password" type="password" minlength="8" autocomplete="new-password" required>
+                <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
                 <p class="small">Use at least 8 characters.</p>
             </div>
             <button type="submit">Register</button>

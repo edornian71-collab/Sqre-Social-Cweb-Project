@@ -122,7 +122,7 @@ async function getUserInfo(username) {
 
         return {
             userId: user.userId,
-            username: user.username
+            username: user.username,
         };
     } catch(err) {
         console.log(err);

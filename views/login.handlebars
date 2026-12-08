@@ -22,12 +22,12 @@
         <p class="muted">Log in to your account.</p>
         <form action="/api/login" method="POST">
             <div class="field">
-                <label for="email">Email address</label>
-                <input id="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" required>
             </div>
             <div class="field">
                 <label for="password">Password</label>
-                <input id="password" type="password" autocomplete="current-password" required>
+                <input id="password" type="password" name="password" autocomplete="current-password" required>
             </div>
             <button type="submit">Login</button>
         </form>

@@ -1,10 +1,10 @@
 const express = require('express');
 const db = require("./database");
 const router = express.Router();
-const { authenticateToken } = require('../jwt.js');
+const { requiredAuthenticateToken } = require('../jwt.js');
 
 
-router.get('/profile', authenticateToken, async (req, res) => {
+router.get('/profile', requiredAuthenticateToken, async (req, res) => {
     const userId = req.user.id;
 
     const user = await db.getUser(userId);

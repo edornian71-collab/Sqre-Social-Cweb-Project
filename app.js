@@ -5,7 +5,7 @@ const app = express();
 const helmet = require('helmet');
 const path = require('path');
 const cookieParser = require('cookie-parser')
-const { passport, authenticateToken } = require('./jwt.js');
+const { passport, requiredAuthenticateToken } = require('./jwt.js');
 
 
 

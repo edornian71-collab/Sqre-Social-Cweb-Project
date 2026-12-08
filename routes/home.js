@@ -1,11 +1,15 @@
 const express = require('express');
 const db = require("./database");
 const router = express.Router();
-const { authenticateToken } = require('../jwt.js');
+const { requiredAuthenticateToken,  } = require('../jwt.js');
+const {optionalAuthenticateToken} = require("../jwt");
 
-router.get('/home', async (req, res) => {
+router.get('/home', optionalAuthenticateToken, async (req, res) => {
 
     const posts = await db.getAllPosts();
+    const user = await db.getUser(req.user.id)
+    const userName = user.get("displayName");
+
 
     // Convert Sequelize objects into plain JavaScript objects
 
@@ -13,7 +17,8 @@ router.get('/home', async (req, res) => {
 
     res.render('home', {
         title: 'Square Social',
-        posts : plainPosts
+        posts : plainPosts,
+        currentUsername: userName
     });
 });
 

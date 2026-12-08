@@ -15,13 +15,13 @@
         <p class="muted">Share an update with your community.</p>
     </div>
 
-    <form class="card editor" action="/create" method="POST">
+    <form class="card editor" action="/api/posts" method="POST">
         <div class="byline">
             <span class="avatar" aria-hidden="true">SS</span>
             <strong>{{displayName}}</strong>
         </div>
         <label for="body">Your post</label>
-        <textarea id="body" placeholder="Sharing a few notes from today&rsquo;s study group. What helped you learn something new this week?" required></textarea>
+        <textarea id="body" name="postText" placeholder="Sharing a few notes from today&rsquo;s study group. What helped you learn something new this week?" required></textarea>
         <div class="actions">
             <a class="btn btn-outline" href="/home">Cancel</a>
             <button type="submit">Create Post</button>

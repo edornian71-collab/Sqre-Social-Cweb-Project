@@ -21,7 +21,7 @@ passport.use(new JwtStrategy(
     }
 ));
 
-function authenticateToken(req, res, next) {
+function requiredAuthenticateToken(req, res, next) {
     res.set('Cache-Control', 'no-store');
     passport.authenticate('jwt', { session: false }, (err, user) => {
         if (err || !user) {
@@ -32,5 +32,15 @@ function authenticateToken(req, res, next) {
         next();
     })(req, res, next);
 }
+function optionalAuthenticateToken(req, res, next) {
+    res.set('Cache-Control', 'no-store');
+    passport.authenticate('jwt', { session: false }, (err, user) => {
+        if (err || !user) {
+            return
+        }
+        req.user = user;
+        next();
+    })(req, res, next);
+}
 
-module.exports = { jwt, passport, authenticateToken };
+module.exports = { jwt, passport, requiredAuthenticateToken, optionalAuthenticateToken };

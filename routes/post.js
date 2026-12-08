@@ -2,9 +2,9 @@ const express = require('express');
 const router = express.Router();
 
 const db = require('./database');
-const { authenticateToken } = require('../jwt.js');
+const { requiredAuthenticateToken } = require('../jwt.js');
 
-router.get('/create-post', authenticateToken, (req, res) => {
+router.get('/create-post', requiredAuthenticateToken, (req, res) => {
 
     res.render('CreatePost', {
         title: 'Create Post'
@@ -22,7 +22,7 @@ router.get('/api/posts', async (req, res) => {
     res.json(posts);
 })
 
-router.post('/api/posts', authenticateToken, async (req, res) => {
+router.post('/api/posts', requiredAuthenticateToken, async (req, res) => {
     const authorId = req.user.id;
     await db.createPost(
         req.body.postText,
