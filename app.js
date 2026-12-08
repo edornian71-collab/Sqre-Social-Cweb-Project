@@ -5,7 +5,7 @@ const app = express();
 const helmet = require('helmet');
 const path = require('path');
 const cookieParser = require('cookie-parser')
-const { passport } = require('./jwt.js')
+
 
 
 
@@ -13,7 +13,7 @@ app.engine('handlebars', exphbs.engine())
 app.set('view engine', 'handlebars');
 app.set('views', path.join(__dirname, 'views'));
 
-app.use(passport.initialize());
+
 app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({extended: true}));
@@ -39,7 +39,7 @@ app.use(profileRoutes);
 app.use(postRoutes);
 app.use(commentRoutes);
 app.use(homeRoutes);
-
+app.use(express.static(path.join(__dirname, 'public')));
 
 
 app.listen(3000, () => {
