@@ -168,7 +168,8 @@ async function main() {
 
 async function getAllPosts() {
     return await Post.findAll({
-        include: User
+        include: User,
+        order: [['postId', 'DESC']]
     });
 }
 
@@ -184,7 +185,8 @@ async function getPostsByAuthor(authorId) {
         where: {
             authorId: authorId
         },
-        include: User
+        include: User,
+        order: [['postId', 'DESC']]
     });
 }
 
