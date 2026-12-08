@@ -1,6 +1,6 @@
 <body>
 <header class="topbar">
-    <a class="brand" href="login.html"><span class="brand-mark" aria-hidden="true">S</span> Square Social</a>
+    <a class="brand" href="login.handlebars"><span class="brand-mark" aria-hidden="true">S</span> Square Social</a>
     <p class="muted small">A simple space to share and connect.</p>
 </header>
 
@@ -28,7 +28,6 @@
             <div class="field">
                 <label for="password">Password</label>
                 <input id="password" type="password" autocomplete="current-password" required>
-                <button class="text-button" type="button" onclick="const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.textContent = p.type === 'password' ? 'Show password' : 'Hide password';">Show password</button>
             </div>
             <button type="submit">Login</button>
         </form>

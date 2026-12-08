@@ -1,33 +1,41 @@
-<h1>{{title}}</h1>
+<body>
+<header class="topbar">
+    <a class="brand" href="home.handlebars"><span class="brand-mark" aria-hidden="true">S</span> {{displayName}}</a>
+    <nav class="nav" aria-label="Main">
+        <a href="/home">Home</a>
+        <a href="/profile">Profile</a>
+        <a href="/CreatePost">Create Post</a>
+    </nav>
+    <a class="user" href="Profile.handlebars"><span class="avatar" aria-hidden="true">ED</span> {{displayName}}</a>
+</header>
 
-<nav>
-    <a href="/home">Home</a>
-    <a href="/profile">Profile</a>
-    <a href="/CreatePost">Create Post</a>
-</nav>
+<main class="page">
+    <div class="page-head">
+        <h1>My profile</h1>
+    </div>
 
+    <section class="card profile-card">
+        <span class="avatar avatar-lg" aria-hidden="true">SS</span>
+        <div>
+            <h2 class="profile-name">{{displayName}}</h2>
+            <p class="muted">Your profile</p>
+        </div>
+        <a class="btn btn-outline">Log out</a>
+    </section>
 
-<h2>User Profile</h2>
-
-<p><strong>Username:</strong>{{displayName}}</p>
-
-
-<hr>
-
-<p><strong>Bio:</strong></p>
-
-<p>{{bio}}</p>
-
-<hr>
-
-<h1>My Posts</h1>
-
-{{#each posts}}
-    <p>{{postText}}</p>
-    <hr>
+    <div class="section-head">
+        <h2>My posts</h2>
+        <span class="muted small">2 posts</span>
+    </div>
+    {{#each posts}}
+    <article class="card post">
+        <div class="byline">
+            <span class="avatar" aria-hidden="true">SS</span>
+            <div><strong>{{../displayName}}</strong></div>
+        </div>
+        <p class="post-body"> {{postText}}</p>
+        <a class="post-link" href="/comments">2 comments &rarr;</a>
+    </article>
 {{/each}}
-
-
-<button>Edit Profile</button>
-
-
+</main>
+</body>

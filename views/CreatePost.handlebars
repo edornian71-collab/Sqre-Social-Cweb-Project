@@ -1,32 +1,31 @@
-<h1>{{title}}</h1>
+<body>
+<header class="topbar">
+    <a class="brand" href="home.handlebars"><span class="brand-mark" aria-hidden="true">S</span> {{displayName}}</a>
+    <nav class="nav" aria-label="Main">
+        <a href="/home">Home</a> |
+        <a href="/profile">Profile</a> |
+        <a href="/CreatePost">Create Post</a>
+    </nav>
+    <a class="user" href="Profile.handlebars"><span class="avatar" aria-hidden="true">SS</span> {{displayName}}</a>
+</header>
 
-<nav>
-    <a href="/home">Home</a> |
-    <a href="/profile">Profile</a> |
-    <a href="/CreatePost">Create Post</a>
-</nav>
-
-<hr>
-
-<h2>Create a New Post</h2>
-
-<form action="/create" method="POST">
-
-    <div>
-        <label for="postText">Post</label><br>
-
-        <textarea
-                id="postText"
-                name="postText"
-                rows="8"
-                cols="50"
-                placeholder="What's on your mind?"
-                required
-        ></textarea>
+<main class="page">
+    <div class="page-head">
+        <h1>Create post</h1>
+        <p class="muted">Share an update with your community.</p>
     </div>
 
-    <br>
-
-    <button type="submit">Create Post</button>
-
-</form>
+    <form class="card editor" action="/create" method="POST">
+        <div class="byline">
+            <span class="avatar" aria-hidden="true">SS</span>
+            <strong>{{displayName}}</strong>
+        </div>
+        <label for="body">Your post</label>
+        <textarea id="body" placeholder="Sharing a few notes from today&rsquo;s study group. What helped you learn something new this week?" required></textarea>
+        <div class="actions">
+            <a class="btn btn-outline" href="/home">Cancel</a>
+            <button type="submit">Create Post</button>
+        </div>
+    </form>
+</main>
+</body>
