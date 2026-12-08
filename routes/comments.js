@@ -19,6 +19,7 @@ router.get('/comments/:postId', requiredAuthenticateToken, async (req, res) => {
     res.render('commentsOnpost', {
         title: 'Comments',
         post: post.toJSON(),
+        user: user.get({plain: true}),
         comments: comments.map(c => c.toJSON()),
         commentCount: comments.length,
         currentUsername: user ? user.displayName : ''

@@ -7,7 +7,11 @@
         <a href="/profile">Profile</a> |
         <a href="/CreatePost">Create Post</a>
     </nav>
-    <a class="user" href="/profile"><span class="avatar" aria-hidden="true">ED</span> {{currentUsername}}</a>
+    {{#if user.profilePicture}}
+        <img class="avatar" src="{{user.profilePicture}}" alt="">
+    {{else}}
+        <span class="avatar" aria-hidden="true">{{initials user.displayName}}</span>
+    {{/if}}
 </header>
 
 <main class="page">
@@ -18,7 +22,11 @@
 
     <article class="card post">
         <div class="byline">
-            <span class="avatar" aria-hidden="true">MC</span>
+        {{#if post.User.profilePicture}}
+            <img class="avatar" src="{{post.User.profilePicture}}" alt="">
+        {{else}}
+            <span class="avatar" aria-hidden="true">{{initials post.User.displayName}}</span>
+        {{/if}}
             <div><strong>{{post.User.displayName}}</strong></div>
         </div>
         <p class="post-body">{{post.postText}}</p>
@@ -30,7 +38,11 @@
 
         {{#each comments}}
             <article class="comment">
-                <span class="avatar" aria-hidden="true"></span>
+                {{#if User.profilePicture}}
+                    <img class="avatar" src="{{User.profilePicture}}" alt="">
+                {{else}}
+                    <span class="avatar" aria-hidden="true">{{initials User.displayName}}</span>
+                {{/if}}
                 <div class="comment-main">
                     <div class="comment-top"><strong>{{User.displayName}}</strong></div>
                     <p>{{commentText}}</p>
@@ -41,7 +53,11 @@
         <form class="reply" action="/comments/{{post.postId}}" method="POST">
             <label for="comment">Add a comment</label>
             <div class="reply-row">
-                <span class="avatar" aria-hidden="true">ED</span>
+                {{#if user.profilePicture}}
+                    <img class="avatar" src="{{user.profilePicture}}" alt="">
+                {{else}}
+                    <span class="avatar" aria-hidden="true">{{initials user.displayName}}</span>
+                {{/if}}
                 <input id="comment" name="commentText" type="text" maxlength="200" placeholder="Write a comment..." required>
             </div>
             <div class="actions"><button class="btn" type="submit">Comment</button></div>
