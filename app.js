@@ -39,7 +39,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(registerRoutes);
 app.use(loginRoutes);
 
-app.use(authenticateToken);
 
 app.use(profileRoutes);
 app.use(postRoutes);
