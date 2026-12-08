@@ -20,6 +20,7 @@ router.get('/home', optionalAuthenticateToken, async (req, res) => {
             title: 'Square Social',
             posts : plainPosts,
             currentUsername: userName,
+            userId: req.user.id,
             profilePicture: user.profilePicture,
             loggedIn: true
         });

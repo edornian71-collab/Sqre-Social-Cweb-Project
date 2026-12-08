@@ -2,27 +2,37 @@ const express = require('express');
 const router = express.Router();
 const db = require('./database');
 const { requiredAuthenticateToken } = require('../jwt.js');
+const {optionalAuthenticateToken} = require("../jwt");
 
-// Show one post with its comments. Only logged-in users can view it.
-router.get('/comments/:postId', requiredAuthenticateToken, async (req, res) => {
+// Show one post with its comments.
+router.get('/comments/:postId', optionalAuthenticateToken, async (req, res) => {
     // Load the post named in the URL, or stop with a 404 if it doesn't exist
     const post = await db.getPost(req.params.postId);
     if (!post) return res.status(404).send('Post not found');
 
+
     // Load every comment on that post, with each commenter's name
     const comments = await db.getCommentsByPost(post.postId);
 
-    // Look up the logged-in user's name for the header
-    const user = await db.getUser(req.user.id);
+    if (req.user) {
+        const user = await db.getUser(req.user.id);
+        return res.render('commentsOnpost', {
+            title: 'Comments',
+            post: post.toJSON(),
+            user: user.get({plain: true}),
+            loggedIn: true,
+            comments: comments.map(c => c.toJSON()),
+            commentCount: comments.length,
+            currentUsername: user ? user.displayName : ''
+        });
+    }
 
-    // Send the post, comments, count and current user's name to the view
     res.render('commentsOnpost', {
         title: 'Comments',
         post: post.toJSON(),
-        user: user.get({plain: true}),
+        loggedIn: false,
         comments: comments.map(c => c.toJSON()),
         commentCount: comments.length,
-        currentUsername: user ? user.displayName : ''
     });
 });
 

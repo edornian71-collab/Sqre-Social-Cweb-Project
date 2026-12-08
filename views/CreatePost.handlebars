@@ -4,13 +4,13 @@
     </span> Square Social</a>
     <nav class="nav" aria-label="Main">
         <a href="/home">Home</a> |
-        <a href="/profile">Profile</a> |
+        <a href="/profile/{{user.userId}}">Profile</a> |
         <a href="/create-post">Create Post</a>
     </nav>
     {{#if user.profilePicture}}
-        <a class="user" href="/profile"><img class="avatar" src="{{user.profilePicture}}"></img> {{user.displayName}}</a>
+        <a class="user" href="/profile/{{user.userId}}"><img class="avatar" src="{{user.profilePicture}}"></img> {{user.displayName}}</a>
     {{else}}
-        <a class="user" href="/profile"><span class="avatar" aria-hidden="true">{{initials user.displayName}}</span> {{user.displayName}}</a>
+        <a class="user" href="/profile/{{user.userId}}"><span class="avatar" aria-hidden="true">{{initials user.displayName}}</span> {{user.displayName}}</a>
     {{/if}}
 </header>
 

@@ -4,6 +4,7 @@ const router = express.Router();
 const { requiredAuthenticateToken } = require('../jwt.js');
 const multer = require("multer");
 const path = require("path");
+const {optionalAuthenticateToken} = require("../jwt");
 
 const storage = multer.diskStorage({
     destination: 'public/uploads/',
@@ -17,11 +18,22 @@ const upload = multer({
     limits: { fileSize: 10_000_000 } // 10 MB
 });
 
-router.get('/profile', requiredAuthenticateToken, async (req, res) => {
-    const userId = req.user.id;
+router.get('/profile/:id', optionalAuthenticateToken, async (req, res) => {
+    let userId;
+    let loggedIn = false;
+    let claimedProfile = false;
+    let loggedInUser;
 
-    const user = await db.getUser(userId);
-    const posts = await db.getPostsByAuthor(userId);
+    if (req.user?.id) {
+        userId = req.user.id;
+        loggedIn = true;
+        loggedInUser = await db.getUser(userId);
+        if (userId === Number(req.params.id)) {
+            claimedProfile = true;
+        }
+    }
+    const user = await db.getUser(req.params.id);
+    const posts = await db.getPostsByAuthor(req.params.id);
 
 // Convert the user's posts to plain objects and add each one's comment count.
     const plainPosts = await Promise.all(posts.map(async post => ({
@@ -34,9 +46,13 @@ router.get('/profile', requiredAuthenticateToken, async (req, res) => {
         displayName: user.displayName,
         profilePicture: user.profilePicture,
         bio: user.bio,
-        posts: plainPosts
+        posts: plainPosts,
+        loggedInUser: loggedInUser?.get({plain: true}),
+        claimedProfile: claimedProfile,
     });
 });
+
+
 
 router.post('/api/upload', requiredAuthenticateToken, upload.single('profilePicture'), async (req, res) => {
     const userId = req.user.id;
@@ -60,8 +76,8 @@ router.post('/api/bio', requiredAuthenticateToken, async (req, res) => {
     const bio = (req.body.bio || '').trim().slice(0, 150);
 
     await db.updateUserBio(req.user.id, bio);
-
-    res.redirect('/profile');
+    const userId = req.user.id;
+    res.redirect('/profile/' + userId);
 });
 
 module.exports = router;
