@@ -2,8 +2,9 @@ const express = require('express');
 const router = express.Router();
 
 const db = require('./database');
+const { authenticateToken } = require('../jwt.js');
 
-router.get('/create-post', (req, res) => {
+router.get('/create-post', authenticateToken, (req, res) => {
 
     res.render('CreatePost', {
         title: 'Create Post'
@@ -21,16 +22,13 @@ router.get('/api/posts', async (req, res) => {
     res.json(posts);
 })
 
-router.post('/api/posts', async (req, res) => {
-
-    const authorId = 1; // we  need to have current  session user go here, or person logged in.
-
+router.post('/api/posts', authenticateToken, async (req, res) => {
+    const authorId = req.user.id;
     await db.createPost(
         req.body.postText,
         authorId
     );
 
-    //goes to path of the homefeed.
     res.redirect('/home');
 });
 

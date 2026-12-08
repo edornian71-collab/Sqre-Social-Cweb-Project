@@ -103,12 +103,8 @@ async function makeNewUser(username, password, displayName) {
     }
 }
 async function signIn(username, password) {
-    const user = await Login.findOne({
-        where: {
-            username: username
-        }
-    });
-
+    const user = await Login.findOne({ where: { username } });
+    if (!user) return false;
     return await verifyPassword(password, user.password);
 }
 

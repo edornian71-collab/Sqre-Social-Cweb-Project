@@ -5,7 +5,7 @@ const app = express();
 const helmet = require('helmet');
 const path = require('path');
 const cookieParser = require('cookie-parser')
-const { passport } = require('./jwt.js')
+const { passport, authenticateToken } = require('./jwt.js');
 
 
 
@@ -13,12 +13,14 @@ app.engine('handlebars', exphbs.engine())
 app.set('view engine', 'handlebars');
 app.set('views', path.join(__dirname, 'views'));
 
-app.use(passport.initialize());
+
 app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({extended: true}));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(cookieParser());
+app.use(passport.initialize());
+
 app.use(
     helmet.contentSecurityPolicy({
         directives: {
@@ -27,7 +29,6 @@ app.use(
         },
     })
 );
-
 const registerRoutes = require('./routes/register');
 const loginRoutes = require('./routes/login');
 const profileRoutes = require('./routes/profile');

@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require("./database");
 const router = express.Router();
+const { authenticateToken } = require('../jwt.js');
 
 router.get('/home', async (req, res) => {
 
