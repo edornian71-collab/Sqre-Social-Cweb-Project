@@ -109,6 +109,7 @@ label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
 
 .auth-card { padding: 40px; }
 .auth-card > .muted { margin: 8px 0 36px; }
+.error-text { color: red; font-size: 14px; }
 .field { margin-bottom: 24px; }
 .field .small { margin-top: 8px; color: var(--muted); }
 .text-button {

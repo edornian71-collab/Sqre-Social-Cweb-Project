@@ -8,7 +8,12 @@
         <a href="/create-post">Create Post</a>
     </nav>
     {{#if loggedIn}}
-        <a class="user" href="/profile"><span class="avatar" aria-hidden="true">ED</span> {{currentUsername}}</a>
+        {{#if profilePicture}}
+            <a class="user" href="/profile"><img class="avatar" src="{{profilePicture}}"></img> {{currentUsername}}</a>
+        {{else}}
+            <a class="user" href="/profile"><span class="avatar" aria-hidden="true">{{initials currentUsername}}</span> {{currentUsername}}</a>
+        {{/if}}
+
     {{else}}
         <a class="user" href="/login">Sign In</a>
     {{/if}}
@@ -23,7 +28,11 @@
 
     {{#if loggedIn}}
     <div class="card composer-bar">
-        <span class="avatar" aria-hidden="true">ED</span>
+        {{#if profilePicture}}
+        <img class="avatar" src="{{profilePicture}}" alt="">
+        {{else}}
+            <span class="avatar" aria-hidden="true">{{initials currentUsername}}</span>
+        {{/if}}
         <label class="sr-only" for="quick-post">Write a post</label>
         <input id="quick-post" type="text" placeholder="Write a post...">
         <a class="btn" href="/CreatePost">Create post</a>
@@ -37,7 +46,11 @@
 {{#each posts}}
     <article class="card post">
         <div class="byline">
-            <span class="avatar" aria-hidden="true">LB</span>
+            {{#if User.profilePicture}}
+                    <img class="avatar" src="{{User.profilePicture}}">
+            {{else}}
+                <span class="avatar">{{initials User.displayName}}</span>
+            {{/if}}
             <div><strong>{{User.displayName}}</strong></div>
         </div>
         <p class="post-body">{{postText}}</p>

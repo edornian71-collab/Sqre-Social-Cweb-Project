@@ -7,7 +7,11 @@
         <a href="/profile">Profile</a>
         <a href="/create-post">Create Post</a>
     </nav>
-    <a class="user" href="/profile"><span class="avatar" aria-hidden="true">ED</span> {{displayName}}</a>
+    {{#if profilePicture}}
+        <a class="user" href="/profile"><img class="avatar" src="{{profilePicture}}"></img> {{displayName}}</a>
+    {{else}}
+        <a class="user" href="/profile"><span class="avatar" aria-hidden="true">{{initials displayName}}</span> {{displayName}}</a>
+    {{/if}}
 </header>
 
 <main class="page">
@@ -16,7 +20,11 @@
     </div>
 
     <section class="card profile-card">
-        <span class="avatar avatar-lg" aria-hidden="true">SS</span>
+        {{#if profilePicture}}
+        <img class="avatar avatar-lg" src="{{profilePicture}}" alt="Profile picture">
+        {{else}}
+            <span class="avatar avatar-lg" aria-disabled="true">{{initials displayName}}</span>
+        {{/if}}
         <div>
             <h2 class="profile-name">{{displayName}}</h2>
             <p class="muted"><a class="btn:hover">Edit Profile Picture</a></p>
@@ -36,7 +44,11 @@
     {{#each posts}}
     <article class="card post">
         <div class="byline">
-            <span class="avatar" aria-hidden="true">SS</span>
+            {{#if ../profilePicture}}
+                <img class="avatar" src="{{../profilePicture}}" alt="">
+            {{else}}
+                <span class="avatar" aria-hidden="true">{{initials ../currentUsername}}</span>
+            {{/if}}
             <div><strong>{{../displayName}}</strong></div>
         </div>
         <p class="post-body"> {{postText}}</p>

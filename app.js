@@ -3,13 +3,18 @@ const express = require('express');
 const exphbs = require('express-handlebars');
 const app = express();
 const helmet = require('helmet');
+const multer = require('multer');
 const path = require('path');
 const cookieParser = require('cookie-parser')
 const { passport, requiredAuthenticateToken } = require('./jwt.js');
 
 
 
-app.engine('handlebars', exphbs.engine())
+app.engine('handlebars', exphbs.engine({
+    helpers: {
+        initials: name => (name || '').slice(0, 2).toUpperCase()
+    }
+}))
 app.set('view engine', 'handlebars');
 app.set('views', path.join(__dirname, 'views'));
 

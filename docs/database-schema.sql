@@ -6,7 +6,8 @@ create table Users
         constraint users_userid_pk
             primary key,
     displayName VARCHAR(30) not null,
-    bio         VARCHAR(150)
+    bio         VARCHAR(150),
+    profilePicture VARCHAR(255)
 );
 
 create table Logins

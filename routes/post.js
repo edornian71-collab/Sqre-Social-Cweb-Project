@@ -4,10 +4,13 @@ const router = express.Router();
 const db = require('./database');
 const { requiredAuthenticateToken } = require('../jwt.js');
 
-router.get('/create-post', requiredAuthenticateToken, (req, res) => {
+router.get('/create-post', requiredAuthenticateToken, async (req, res) => {
 
+    const userId = req.user.id;
+    const user = await db.getUser(userId);
     res.render('CreatePost', {
-        title: 'Create Post'
+        title: 'Create Post',
+        user: user.get({plain: true})
     });
 });
 

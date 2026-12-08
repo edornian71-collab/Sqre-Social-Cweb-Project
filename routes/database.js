@@ -26,7 +26,7 @@ const Login = sequelize.define(
     userId: {
         type: DataTypes.INTEGER,
         foreignKey: true
-    }
+    },
 }, {timestamps: false});
 
 const User = sequelize.define('Users', {
@@ -41,6 +41,9 @@ const User = sequelize.define('Users', {
     },
     bio: {
         type: DataTypes.STRING(150)
+    },
+    profilePicture: {
+        type: DataTypes.STRING(255),
     }
 
 }, {timestamps: false});
@@ -211,6 +214,22 @@ async function createComment(commentText, postId, userId) {
 async function getAllUsers() {
     return await User.findAll({})
 }
+async function updateUserBio(userId, bio) {
+    const user = await User.findByPk(userId);
+    if (!user) return false;
 
-module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser,
-    getPost, getCommentsByPost, countCommentsByPost, createComment, getAllUsers };
+    user.bio = bio
+
+    await user.save();
+}
+async function updateUserProfilePicture(userId, link) {
+    const user = await User.findByPk(userId);
+    if (!user) return false;
+    console.log('found:', user?.toJSON());
+    user.profilePicture = link;
+    console.log('changed:', user.changed());
+    await user.save();
+    return true;
+}
+
+module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser, getAllUsers, updateUserBio, updateUserProfilePicture, getPost, getCommentsByPost, countCommentsByPost, createComment, };

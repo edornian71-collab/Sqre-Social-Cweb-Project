@@ -7,7 +7,11 @@
         <a href="/profile">Profile</a> |
         <a href="/create-post">Create Post</a>
     </nav>
-    <a class="user" href="/profile"><span class="avatar" aria-hidden="true">SS</span> {{displayName}}</a>
+    {{#if user.profilePicture}}
+        <a class="user" href="/profile"><img class="avatar" src="{{user.profilePicture}}"></img> {{user.displayName}}</a>
+    {{else}}
+        <a class="user" href="/profile"><span class="avatar" aria-hidden="true">{{initials user.displayName}}</span> {{user.displayName}}</a>
+    {{/if}}
 </header>
 
 <main class="page">
@@ -18,8 +22,12 @@
 
     <form class="card editor" action="/api/posts" method="POST">
         <div class="byline">
-            <span class="avatar" aria-hidden="true">SS</span>
-            <strong>{{displayName}}</strong>
+            {{#if user.profilePicture}}
+                <img class="avatar" src="{{user.profilePicture}}" alt="">
+            {{else}}
+                <span class="avatar" aria-hidden="true">{{initials user.displayName}}</span>
+            {{/if}}
+            <strong>{{user.displayName}}</strong>
         </div>
         <label for="body">Your post</label>
         <textarea id="body" name="postText" placeholder="Sharing a few notes from today&rsquo;s study group. What helped you learn something new this week?" required></textarea>

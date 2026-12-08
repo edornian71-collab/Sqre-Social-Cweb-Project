@@ -20,6 +20,7 @@
     <section class="card auth-card">
         <h1>Welcome back</h1>
         <p class="muted">Log in to your account.</p>
+
         <form action="/api/login" method="POST">
             <div class="field">
                 <label for="username">Username</label>
@@ -28,6 +29,9 @@
             <div class="field">
                 <label for="password">Password</label>
                 <input id="password" type="password" name="password" autocomplete="current-password" required>
+                {{#if error}}
+                    <p class="error-text">{{ error }}</p>
+                {{/if}}
             </div>
             <button type="submit">Login</button>
         </form>

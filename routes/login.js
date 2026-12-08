@@ -17,7 +17,10 @@ router.post('/api/login', (req, res) => {
 
     signIn(username, password).then(async ok => {
         if (!ok) {
-            return res.status(401).render('login', { title: 'Login Failed' });
+            return res.status(401).render('login', {
+                title: 'Login Failed',
+                error: "Incorrect username or password"
+            });
         }
         const user = await getUserInfo(username);
         const token = jwt.sign({ id: user.userId }, process.env.JWT_SECRET, { expiresIn: '1h' });
