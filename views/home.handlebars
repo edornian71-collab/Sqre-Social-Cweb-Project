@@ -26,19 +26,6 @@
         <p class="muted">All community posts</p>
     </div>
 
-    {{#if loggedIn}}
-    <div class="card composer-bar">
-        {{#if profilePicture}}
-        <img class="avatar" src="{{profilePicture}}" alt="">
-        {{else}}
-            <span class="avatar" aria-hidden="true">{{initials currentUsername}}</span>
-        {{/if}}
-        <label class="sr-only" for="quick-post">Write a post</label>
-        <input id="quick-post" type="text" placeholder="Write a post...">
-        <a class="btn" href="/CreatePost">Create post</a>
-    </div>
-    {{/if}}
-
     <div class="section-head">
         <h2>All posts</h2>
         <span class="muted small">Newest first</span>
