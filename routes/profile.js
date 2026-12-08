@@ -52,7 +52,7 @@ router.post('/api/upload', requiredAuthenticateToken, upload.single('profilePict
         return res.status(500).json({error: 'Unable to find your user.'})
     }
 
-    res.json({message: 'Picture uploaded and saved.'})
+    res.json({message: 'Picture uploaded and saved.'}).redirect('/profile');
 })
 
 module.exports = router;

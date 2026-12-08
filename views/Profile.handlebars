@@ -27,9 +27,14 @@
         {{/if}}
         <div>
             <h2 class="profile-name">{{displayName}}</h2>
-            <p class="muted"><a class="btn:hover">Edit Profile Picture</a></p>
+            <form id="pfp-form" action="/api/upload" method="POST" enctype="multipart/form-data">
+                <p class="muted"><label id="file-label" for="pfp-input">Edit Profile Picture</label></p>
+                <input type="file" id="pfp-input" name="profilePicture" accept="image/*">
+            </form>
+            <script src="/js/profile.js"></script>
+
         </div>
-        <a class="btn btn-outline">Log out</a>
+        <a class="btn btn-outline" href="/api/logout">Log out</a>
         <div class="profile-bio">
                     <h3>Bio</h3>
                    <p>{{bio}}</p>
@@ -57,3 +62,4 @@
 {{/each}}
 </main>
 </body>
+

@@ -166,7 +166,8 @@ label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
   font-size: 15px; overflow-wrap: anywhere;
 }
 .profile-bio h3 { margin-bottom: 4px; font-size: 14px; }
-
+#file-label {color: var(--muted); cursor: pointer; }
+#pfp-input { display: none;}
 /* ---------- Smaller screens ---------- */
 @media (max-width: 900px) {
   .auth { grid-template-columns: 1fr; gap: 24px; padding: 20px; }

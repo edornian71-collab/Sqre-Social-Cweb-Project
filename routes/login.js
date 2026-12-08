@@ -32,9 +32,9 @@ router.post('/api/login', (req, res) => {
     });
 });
 
-router.get('/logout', (req, res) => {
+router.get('/api/logout', (req, res) => {
     res.clearCookie('token', { httpOnly: true, path: '/' });
-    res.redirect('/login');
+    res.status(200).redirect('/login');
 });
 
 module.exports = router;
