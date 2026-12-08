@@ -46,6 +46,9 @@ h2 { font-size: 18px; }
   width: 36px; height: 36px; border-radius: 6px;
   background: var(--ink); color: #fff; font-size: 15px;
 }
+.Icon {
+  width: 36px; height: 36px;
+}
 .nav { display: flex; gap: 40px; font-size: 14px; }
 .nav a { color: var(--muted); }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
@@ -153,9 +156,15 @@ label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
 .reply .actions { margin-top: 24px; }
 
 /* Profile */
-.profile-card { display: flex; align-items: center; gap: 24px; padding: 24px; }
+.profile-card { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px; }
 .profile-card .btn { margin-left: auto; margin-right: 56px; }
 .profile-name { font-size: 24px; }
+.profile-bio {
+ flex-basis: 100%;
+  padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: 15px; overflow-wrap: anywhere;
+}
+.profile-bio h3 { margin-bottom: 4px; font-size: 14px; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 900px) {
