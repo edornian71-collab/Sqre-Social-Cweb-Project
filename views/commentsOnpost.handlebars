@@ -1,0 +1,78 @@
+<body>
+<header class="topbar">
+    <a class="brand" href="/home"><span class="brand-mark" aria-hidden="true"><img src="/Images/SS.png" alt="" class="Icon">
+    </span> Square Social</a>
+    <nav class="nav" aria-label="Main">
+        <a href="/home">Home</a> |
+        {{#if loggedIn}}
+        <a href="/profile/{{user.userId}}">Profile</a> |
+        {{else}}
+            <a href="/login">Sign in</a> |
+        {{/if}}
+        <a href="/create-post">Create Post</a>
+    </nav>
+    {{#if user}}
+        {{#if user.profilePicture}}
+            <a class="user" href="/profile/{{user.userId}}"><img class="avatar" src="{{user.profilePicture}}"></img> {{user.displayName}}</a>
+        {{else}}
+            <a class="user" href="/profile/{{user.userId}}"><span class="avatar" aria-hidden="true">{{initials user.displayName}}</span> {{user.displayName}}</a>
+        {{/if}}
+    {{else}}
+        <a class="user" href="/login">Sign in</a>
+
+    {{/if}}
+</header>
+
+<main class="page">
+    <a class="back" href="/home">&larr; Back to home feed</a>
+    <div class="page-head">
+        <h1>Post and comments</h1>
+    </div>
+
+    <article class="card post">
+        <div class="byline">
+        {{#if post.User.profilePicture}}
+            <a class="user" href="/profile/{{post.User.userId}}"><img class="avatar" src="{{post.User.profilePicture}}" alt=""></a>
+        {{else}}
+            <a class="user" href="/profile/{{post.User.userId}}"><span class="avatar" aria-hidden="true">{{initials post.User.displayName}}</span></a>
+        {{/if}}
+            <a href="/profile/{{post.User.userId}}"><div><strong>{{post.User.displayName}}</strong></div></a>
+        </div>
+        <p class="post-body">{{post.postText}}</p>
+        <a class="post-link" href="#comments">Comments ({{commentCount}}) &rarr;</a>
+    </article>
+
+    <section class="card comments" id="comments">
+        <h2>Comments ({{commentCount}})</h2>
+
+        {{#each comments}}
+            <article class="comment">
+                {{#if User.profilePicture}}
+                    <a class="user" href="/profile/{{User.userId}}"><img class="avatar" src="{{User.profilePicture}}"></a>
+                {{else}}
+                    <a class="user" href="/profile/{{User.userId}}"><span class="avatar" aria-hidden="true">{{initials user.displayName}}</span> {{user.displayName}}</a>
+                {{/if}}
+                <div class="comment-main">
+                    <a href="/profile/{{User.userId}}"><div class="comment-top"><strong>{{User.displayName}}</strong></div></a>
+                    <p>{{commentText}}</p>
+                </div>
+            </article>
+        {{/each}}
+
+        {{#if loggedIn}}
+        <form class="reply" action="/comments/{{post.postId}}" method="POST">
+            <label for="comment">Add a comment</label>
+            <div class="reply-row">
+                {{#if user.profilePicture}}
+                    <img class="avatar" src="{{user.profilePicture}}" alt="">
+                {{else}}
+                    <span class="avatar" aria-hidden="true">{{initials user.displayName}}</span>
+                {{/if}}
+                <input id="comment" name="commentText" type="text" maxlength="200" placeholder="Write a comment..." required>
+            </div>
+            <div class="actions"><button class="btn" type="submit">Comment</button></div>
+        </form>
+    </section>
+        {{/if}}
+</main>
+</body>

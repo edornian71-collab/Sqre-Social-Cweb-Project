@@ -1,20 +1,40 @@
-<h1>{{title}}</h1>
+<body>
+<header class="topbar">
+    <a class="brand" href="/login"><span class="brand-mark" aria-hidden="true"><img src="Images/SS.png" alt="" class="Icon">
+    </span> Square Social</a>
+</header>
 
-<form action="/api/login" method="POST">
-    <label>Username</label>
-    <input type="text" name="username">
+<main class="auth">
+    <section class="intro">
+        <div class="intro-logo" aria-hidden="true"></div>
+        <p class="intro-name">Square Social</p>
+        <p class="intro-tagline">A simple space to share and connect.</p>
+        <p class="intro-text">Share updates with your community and keep the conversation going through comments.</p>
+        <ol>
+            <li>Share a post</li>
+            <li>Join the conversation</li>
+            <li>Connect with your community</li>
+        </ol>
+    </section>
 
-    <br><br>
+    <section class="card auth-card">
+        <h1>Welcome back</h1>
+        <p class="muted">Log in to your account.</p>
 
-    <label>Password</label>
-    <input type="password" name="password">
-
-    <br><br>
-
-    <button type="submit">Login</button>
-</form>
-
-<p>
-    <a href="/register">Create Account</a>
-</p>
-
+        <form action="/api/login" method="POST">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" autocomplete="current-password" required>
+                {{#if error}}
+                    <p class="error-text">{{ error }}</p>
+                {{/if}}
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <a href="/register">Create Account</a>
+    </section>
+</main>

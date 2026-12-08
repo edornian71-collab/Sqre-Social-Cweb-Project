@@ -26,7 +26,7 @@ const Login = sequelize.define(
     userId: {
         type: DataTypes.INTEGER,
         foreignKey: true
-    }
+    },
 }, {timestamps: false});
 
 const User = sequelize.define('Users', {
@@ -41,6 +41,9 @@ const User = sequelize.define('Users', {
     },
     bio: {
         type: DataTypes.STRING(150)
+    },
+    profilePicture: {
+        type: DataTypes.STRING(255),
     }
 
 }, {timestamps: false});
@@ -60,6 +63,31 @@ const Post = sequelize.define('Posts', {
         allowNull: false
     }
 }, { timestamps: false });
+
+const Comment = sequelize.define('Comments', {
+    commentId: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    commentText: {
+        type: DataTypes.STRING(200),
+        allowNull: false
+    },
+    userId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    postId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    }
+}, { timestamps: false });
+
+Post.hasMany(Comment, { foreignKey: 'postId' });
+Comment.belongsTo(Post, { foreignKey: 'postId' });
+User.hasMany(Comment, { foreignKey: 'userId' });
+Comment.belongsTo(User, { foreignKey: 'userId' });
 
 
 User.hasOne(Login, { foreignKey: 'userId' });
@@ -103,12 +131,8 @@ async function makeNewUser(username, password, displayName) {
     }
 }
 async function signIn(username, password) {
-    const user = await Login.findOne({
-        where: {
-            username: username
-        }
-    });
-
+    const user = await Login.findOne({ where: { username } });
+    if (!user) return false;
     return await verifyPassword(password, user.password);
 }
 
@@ -126,7 +150,7 @@ async function getUserInfo(username) {
 
         return {
             userId: user.userId,
-            username: user.username
+            username: user.username,
         };
     } catch(err) {
         console.log(err);
@@ -144,7 +168,8 @@ async function main() {
 
 async function getAllPosts() {
     return await Post.findAll({
-        include: User
+        include: User,
+        order: [['postId', 'DESC']]
     });
 }
 
@@ -159,7 +184,9 @@ async function getPostsByAuthor(authorId) {
     return await Post.findAll({
         where: {
             authorId: authorId
-        }
+        },
+        include: User,
+        order: [['postId', 'DESC']]
     });
 }
 
@@ -167,5 +194,44 @@ async function getUser(userId) {
     return await User.findByPk(userId);
 }
 
-module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser };
+async function getPost(postId) {
+    return await Post.findByPk(postId, { include: User });
+}
 
+async function getCommentsByPost(postId) {
+    return await Comment.findAll({
+        where: { postId },
+        include: User,
+        order: [['commentId', 'ASC']]
+    });
+}
+
+async function countCommentsByPost(postId) {
+    return await Comment.count({ where: { postId } });
+}
+
+async function createComment(commentText, postId, userId) {
+    return await Comment.create({ commentText, postId, userId });
+}
+async function getAllUsers() {
+    return await User.findAll({})
+}
+async function updateUserBio(userId, bio) {
+    const user = await User.findByPk(userId);
+    if (!user) return false;
+
+    user.bio = bio
+
+    await user.save();
+}
+async function updateUserProfilePicture(userId, link) {
+    const user = await User.findByPk(userId);
+    if (!user) return false;
+    console.log('found:', user?.toJSON());
+    user.profilePicture = link;
+    console.log('changed:', user.changed());
+    await user.save();
+    return true;
+}
+
+module.exports = { signIn, makeNewUser, User, getUserInfo, getAllPosts, createPost, getPostsByAuthor, getUser, getAllUsers, updateUserBio, updateUserProfilePicture, getPost, getCommentsByPost, countCommentsByPost, createComment, };

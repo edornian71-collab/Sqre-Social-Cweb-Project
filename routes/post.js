@@ -2,25 +2,36 @@ const express = require('express');
 const router = express.Router();
 
 const db = require('./database');
+const { requiredAuthenticateToken } = require('../jwt.js');
 
-router.get('/CreatePost', (req, res) => {
+router.get('/create-post', requiredAuthenticateToken, async (req, res) => {
 
+    const userId = req.user.id;
+    const user = await db.getUser(userId);
     res.render('CreatePost', {
-        title: 'Create Post'
+        title: 'Create Post',
+        user: user.get({plain: true})
     });
 });
 
 
-router.post('/create', async (req, res) => {
+router.get('/api/posts', async (req, res) => {
+    let posts = [];
+    if (req.query.id !== undefined) {
+        posts = await db.getPostsByAuthor(req.query.id);
+        res.json(posts);
+    }
+    posts = await db.getAllPosts();
+    res.json(posts);
+})
 
-    const authorId = 1; // we  need to have current  session user go here, or person logged in.
-
+router.post('/api/posts', requiredAuthenticateToken, async (req, res) => {
+    const authorId = req.user.id;
     await db.createPost(
         req.body.postText,
         authorId
     );
 
-    //goes to path of the homefeed.
     res.redirect('/home');
 });
 

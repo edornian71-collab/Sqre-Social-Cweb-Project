@@ -1,27 +1,55 @@
-<h1>{{title}}</h1>
+<body>
+<header class="topbar">
+    <a class="brand" href="/home"><span class="brand-mark" aria-hidden="true"><img src="Images/SS.png" alt="" class="Icon">
+    </span> Square Social</a>
+    <nav class="nav" aria-label="Main">
+        <a href="/home">Home</a> |
+        {{#if loggedIn}}
+            <a href="/profile/{{userId}}">Profile</a>  |
+        {{else}}
+            <a href="/login">Sign in</a>  |
+        {{/if}}
+        <a href="/create-post">Create Post</a>
+    </nav>
+    {{#if loggedIn}}
+        {{#if profilePicture}}
+            <a class="user" href="/profile/{{userId}}"><img class="avatar" src="{{profilePicture}}"></img> {{currentUsername}}</a>
+        {{else}}
+            <a class="user" href="/profile/{{userId}}"><span class="avatar" aria-hidden="true">{{initials currentUsername}}</span> {{currentUsername}}</a>
+        {{/if}}
 
-<nav>
-    <a href="/home">Home</a> |
-    <a href="/profile">Profile</a> |
-    <a href="/CreatePost">Create Post</a>
-</nav>
+    {{else}}
+        <a class="user" href="/login">Sign In</a>
+    {{/if}}
 
+</header>
 
+<main class="page page-narrow">
+    <div class="page-head">
+        <h1>Home feed</h1>
+        <p class="muted">All community posts</p>
+    </div>
 
-<h2>Recent Posts</h2>
-
+    <div class="section-head">
+        <h2>All posts</h2>
+        <span class="muted small">Newest first</span>
+    </div>
 {{#each posts}}
-    <br>
-    <big>User: {{User.displayName}}</big>
-    <hr>
-    <p>{{postText}}</p>
-
-    <a href="/comments/{{postId}}">
-        <button>View Comments</button>
-    </a>
-    <br>
-
+    <article class="card post">
+        <div class="byline">
+            {{#if User.profilePicture}}
+                <a class="user" href="profile/{{User.userId}}"><img class="avatar" src="{{User.profilePicture}}"></a>
+            {{else}}
+                <a class="user" href="profile/{{User.userId}}"><span class="avatar">{{initials User.displayName}}</span></a>
+            {{/if}}
+            <div><strong><a href="profile/{{User.userId}}">{{User.displayName}}</a></strong></div>
+        </div>
+        <p class="post-body">{{postText}}</p>
+        <a class="post-link" href="/comments/{{postId}}">Comments ({{commentCount}}) &rarr;</a>
+    </article>
 {{/each}}
+</main>
+</body>
 
 
 

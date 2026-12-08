@@ -1,32 +1,40 @@
-<h1>{{title}}</h1>
+<body>
+<header class="topbar">
+    <a class="brand" href="/home"><span class="brand-mark" aria-hidden="true"><img src="Images/SS.png" alt="" class="Icon">
+    </span> Square Social</a>
+    <nav class="nav" aria-label="Main">
+        <a href="/home">Home</a> |
+        <a href="/profile/{{user.userId}}">Profile</a> |
+        <a href="/create-post">Create Post</a>
+    </nav>
+    {{#if user.profilePicture}}
+        <a class="user" href="/profile/{{user.userId}}"><img class="avatar" src="{{user.profilePicture}}"></img> {{user.displayName}}</a>
+    {{else}}
+        <a class="user" href="/profile/{{user.userId}}"><span class="avatar" aria-hidden="true">{{initials user.displayName}}</span> {{user.displayName}}</a>
+    {{/if}}
+</header>
 
-<nav>
-    <a href="/home">Home</a> |
-    <a href="/profile">Profile</a> |
-    <a href="/CreatePost">Create Post</a>
-</nav>
-
-<hr>
-
-<h2>Create a New Post</h2>
-
-<form action="/create" method="POST">
-
-    <div>
-        <label for="postText">Post</label><br>
-
-        <textarea
-                id="postText"
-                name="postText"
-                rows="8"
-                cols="50"
-                placeholder="What's on your mind?"
-                required
-        ></textarea>
+<main class="page">
+    <div class="page-head">
+        <h1>Create post</h1>
+        <p class="muted">Share an update with your community.</p>
     </div>
 
-    <br>
-
-    <button type="submit">Create Post</button>
-
-</form>
+    <form class="card editor" action="/api/posts" method="POST">
+        <div class="byline">
+            {{#if user.profilePicture}}
+                <img class="avatar" src="{{user.profilePicture}}" alt="">
+            {{else}}
+                <span class="avatar" aria-hidden="true">{{initials user.displayName}}</span>
+            {{/if}}
+            <strong>{{user.displayName}}</strong>
+        </div>
+        <label for="body">Your post</label>
+        <textarea id="body" name="postText" placeholder="Sharing a few notes from today&rsquo;s study group. What helped you learn something new this week?" required></textarea>
+        <div class="actions">
+            <a class="btn btn-outline" href="/home">Cancel</a>
+            <button type="submit">Create Post</button>
+        </div>
+    </form>
+</main>
+</body>
