@@ -36,10 +36,18 @@
         </div>
         <a class="btn btn-outline" href="/api/logout">Log out</a>
         <div class="profile-bio">
-                    <h3>Bio</h3>
-                   <p>{{bio}}</p>
-                  </div>
-        <a class="btn btn-outline">Edit Bio</a>
+            <h3>Bio</h3>
+            <p>{{bio}}</p>
+        </div>
+
+        <details>
+            <summary class="btn btn-outline">Edit Bio</summary>
+            <form action="/api/bio" method="POST">
+                <label for="bio-input">Your bio</label>
+                <textarea id="bio-input" name="bio" rows="3" maxlength="150">{{bio}}</textarea>
+                <button class="btn" type="submit">Save Bio</button>
+            </form>
+        </details>
     </section>
 
     <div class="section-head">

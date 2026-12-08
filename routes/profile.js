@@ -55,5 +55,14 @@ router.post('/api/upload', requiredAuthenticateToken, upload.single('profilePict
     res.json({message: 'Picture uploaded and saved.'}).redirect('/profile');
 })
 
+router.post('/api/bio', requiredAuthenticateToken, async (req, res) => {
+    // Trim the text and cut it to 150 characters, which is the column's limit
+    const bio = (req.body.bio || '').trim().slice(0, 150);
+
+    await db.updateUserBio(req.user.id, bio);
+
+    res.redirect('/profile');
+});
+
 module.exports = router;
 
