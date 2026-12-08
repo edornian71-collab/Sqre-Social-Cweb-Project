@@ -50,7 +50,7 @@
                 {{#if User.profilePicture}}
                     <a class="user" href="/profile/{{User.userId}}"><img class="avatar" src="{{User.profilePicture}}"></a>
                 {{else}}
-                    <a class="user" href="/profile/{{User.userId}}"><span class="avatar" aria-hidden="true">{{initials user.displayName}}</span> {{user.displayName}}</a>
+                    <a class="user" href="/profile/{{User.userId}}"><span class="avatar" aria-hidden="true">{{initials User.displayName}}</span> {{user.displayName}}</a>
                 {{/if}}
                 <div class="comment-main">
                     <a href="/profile/{{User.userId}}"><div class="comment-top"><strong>{{User.displayName}}</strong></div></a>
