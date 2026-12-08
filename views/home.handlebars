@@ -6,7 +6,12 @@
         <a href="/profile">Profile</a> |
         <a href="/create-post">Create Post</a>
     </nav>
-    <a class="user" href="/profile"><span class="avatar" aria-hidden="true">ED</span> {{currentUsername}}</a>
+    {{#if loggedIn}}
+        <a class="user" href="/profile"><span class="avatar" aria-hidden="true">ED</span> {{currentUsername}}</a>
+    {{else}}
+        <a class="user" href="/login">Sign In</a>
+    {{/if}}
+
 </header>
 
 <main class="page page-narrow">
@@ -15,12 +20,14 @@
         <p class="muted">All community posts</p>
     </div>
 
+    {{#if loggedIn}}
     <div class="card composer-bar">
         <span class="avatar" aria-hidden="true">ED</span>
         <label class="sr-only" for="quick-post">Write a post</label>
         <input id="quick-post" type="text" placeholder="Write a post...">
         <a class="btn" href="/CreatePost">Create post</a>
     </div>
+    {{/if}}
 
     <div class="section-head">
         <h2>All posts</h2>

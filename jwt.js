@@ -36,7 +36,7 @@ function optionalAuthenticateToken(req, res, next) {
     res.set('Cache-Control', 'no-store');
     passport.authenticate('jwt', { session: false }, (err, user) => {
         if (err || !user) {
-            return
+            return next();
         }
         req.user = user;
         next();
